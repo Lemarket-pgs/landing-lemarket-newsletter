@@ -1,16 +1,38 @@
 ---
+import NewsletterForm from '@components/NewsletterForm.astro'
+import BaseLayout from '@layouts/BaseLayout.astro'
+
+const title = 'Newsletter de LeMarket | Growth B2B para IT y SaaS'
+const description =
+	'Suscríbete y recibe estrategias de growth B2B para empresas IT y SaaS en Latinoamérica.'
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Organization',
+			'@id': 'https://lemarket.co/#organization',
+			name: 'LeMarket',
+			url: 'https://lemarket.co',
+			logo: 'https://newsletter.lemarket.co/logo.png',
+			sameAs: ['https://www.linkedin.com/m/company/lemarket-co']
+		},
+		{
+			'@type': 'WebPage',
+			'@id': 'https://newsletter.lemarket.co/#webpage',
+			url: 'https://newsletter.lemarket.co/',
+			name: title,
+			description,
+			inLanguage: 'es',
+			publisher: { '@id': 'https://lemarket.co/#organization' }
+		}
+	]
+}
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={title} description={description} schema={schema}>
+	<main class="grid min-h-dvh place-items-center">
+		<h1 class="text-4xl font-bold text-brand">Funciona 🎉</h1>
+		<NewsletterForm />
+	</main>
+</BaseLayout>

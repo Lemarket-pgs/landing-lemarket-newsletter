@@ -1,0 +1,30 @@
+Options -Indexes -MultiViews
+RewriteEngine On
+
+# 1. Forzar HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 🆕 1.5 /index y /index.html → /
+RewriteCond %{THE_REQUEST} \s/index(\.html)?[\s?]
+RewriteRule ^ / [L,R=301]
+
+# 2. Redirigir URLs con .html a la versión limpia (/gracias.html → /gracias)
+RewriteCond %{THE_REQUEST} \s/([^.?\s]+)\.html[\s?]
+RewriteRule ^ /%1 [L,R=301]
+
+# 3. Servir /gracias desde gracias.html sin que se vea la extensión
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# 4. Página 404 propia
+ErrorDocument 404 /404.html
+
+# 5. Caché de un año para los assets con hash de Astro
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>

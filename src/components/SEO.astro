@@ -1,0 +1,50 @@
+---
+interface Props {
+	title: string
+	description: string
+	image?: string
+	noindex?: boolean
+	schema?: Record<string, unknown>
+}
+
+const {
+	title,
+	description,
+	image = '/og-image.jpeg',
+	noindex = false,
+	schema
+} = Astro.props
+
+const siteName = 'Newsletter LeMarket'
+const pathname = Astro.url.pathname.replace(/(index)?\.html$/, '')
+const canonical = new URL(pathname, Astro.site)
+const ogImage = new URL(image, Astro.site)
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{!noindex && <link rel="canonical" href={canonical} />}
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+
+<!-- OPEN GRAPH -->
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content="es_LA" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1401" />
+<meta property="og:image:height" content="736" />
+
+<!-- Twitter / X -->
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+{schema && (
+	<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+)}

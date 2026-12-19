@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+@import './newsletter-theme.css';
+
+@font-face {
+	font-family: 'DM Sans';
+	src: url('/fonts/DM-Sans/DMSans.woff2') format('woff2');
+	font-weight: 300 900;
+	font-display: swap;
+}
+
+@theme {
+	--color-brand: #0f62fe;
+}

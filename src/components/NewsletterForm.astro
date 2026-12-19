@@ -1,0 +1,186 @@
+---
+const countries = [
+	'Argentina',
+	'Bolivia',
+	'Chile',
+	'Colombia',
+	'Costa Rica',
+	'Ecuador',
+	'El Salvador',
+	'España',
+	'Estados Unidos',
+	'Guatemala',
+	'Honduras',
+	'México',
+	'Nicaragua',
+	'Panamá',
+	'Paraguay',
+	'Perú',
+	'Puerto Rico',
+	'República Dominicana',
+	'Uruguay',
+	'Venezuela',
+	'Otro'
+]
+
+const inputClass =
+	'w-full rounded-lg border border-slate-300 px-4 py-3 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20'
+---
+
+<form
+	id="newsletter-form"
+	action="/api/subscribe.php"
+	method="post"
+	class="grid gap-4">
+	<div class="grid md:grid-cols-2 gap-4">
+		<label class="grid gap-1.5">
+			<span class="text-sm font-medium">Nombre</span>
+			<input
+				type="text"
+				name="firstname"
+				required
+				autocomplete="given-name"
+				class={inputClass}
+				placeholder="Milena"
+			/>
+		</label>
+		<label class="grid gap-1.5">
+			<span class="text-sm font-medium">Apellido</span>
+			<input
+				type="text"
+				name="lastname"
+				required
+				autocomplete="family-name"
+				class={inputClass}
+				placeholder="González"
+			/>
+		</label>
+	</div>
+	<label class="grid gap-1.5">
+		<span class="text-sm font-medium">Correo Corporativo</span>
+		<input
+			name="email"
+			type="email"
+			required
+			autocomplete="email"
+			class={inputClass}
+			placeholder="mgonzalez@empresa.com"
+		/>
+	</label>
+	<div class="grid md:grid-cols-2 gap-4">
+		<label class="grid gap-1.5">
+			<span class="text-sm font-medium">País</span>
+			<select
+				name="country"
+				required
+				autocomplete="country-name"
+				class={inputClass}>
+				<option value="" disabled selected>
+					Selecciona tu país
+				</option>
+				{countries.map((c) => (
+					<option value={c}>{c}</option>
+				))}
+			</select>
+		</label>
+		<label class="grid gap-1.5">
+			<span class="text-sm font-medium">Teléfono</span>
+			<input
+				type="tel"
+				name="phone"
+				required
+				autocomplete="tel"
+				minlength="7"
+				placeholder="300 123 4567"
+				class={inputClass}
+			/>
+		</label>
+	</div>
+	<!-- Honeypot antispam: invisible para personas, los bots lo rellenan -->
+	<div class="hidden" aria-hidden="true">
+		<label class="grid gap-1.5">
+			No llenar{' '}
+			<input name="website" type="text" tabindex="-1" autocomplete="off" />
+		</label>
+	</div>
+
+	<label class="flex items-start gap-3 text-sm text-slate-600">
+		<input
+			name="consent_communications"
+			type="checkbox"
+			value="true"
+			required
+			class="mt-1 size-4 accent-brand"
+		/>
+		<span>
+			Acepto recibir el newsletter y comunicaciones de Silena Severini y
+			LeMarket por correo, WhatsApp y otros canales, y confirmo haber leído la
+			<a href="#" rel="noopener" target="_blank">
+				Política de Privacidad
+			</a>{' '}
+			y{' '}
+			<a href="#" rel="noopener" target="_blank">
+				los Términos y Condiciones
+			</a>
+			.
+		</span>
+	</label>
+
+	<button
+		type="submit"
+		class="rounded-lg bg-brand px-6 py-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-60">
+		Suscribirme
+	</button>
+
+	<p
+		id="form-status"
+		class="text-sm text-red-600"
+		role="status"
+		aria-live="polite"></p>
+</form>
+
+<script>
+	import { isCorporateEmail } from '../lib/email'
+
+	const form = document.querySelector<HTMLFormElement>('#newsletter-form')!
+	const status = document.querySelector<HTMLParagraphElement>('#form-status')!
+	const email = form.elements.namedItem('email') as HTMLInputElement
+	const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!
+
+	email.addEventListener('input', () => email.setCustomValidity(''))
+
+	form.addEventListener('submit', async (e) => {
+		e.preventDefault()
+		status.textContent = ''
+		if (!isCorporateEmail(email.value)) {
+			email.setCustomValidity(
+				'Usa tu correo corporativo (no Gmail, Hotmail, etc.).'
+			)
+			email.reportValidity()
+			return
+		}
+		button.disabled = true
+		button.textContent = 'Enviando...'
+
+		try {
+			const res = await fetch(form.action, {
+				method: 'POST',
+				body: new FormData(form),
+				headers: { accept: 'application/json' }
+			})
+			const data = await res.json()
+			if (res.ok && data.ok) {
+				window.location.href = '/gracias'
+				return
+			}
+			status.textContent =
+				data.message ??
+				'No pudimos registrar tu suscripción. Inténtalo de nuevo.'
+		} catch {
+			status.textContent = 'Error de conexión. Inténtalo de nuevo'
+		} finally {
+			button.disabled = false
+			button.textContent = 'Suscribirme'
+		}
+	})
+</script>

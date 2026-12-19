@@ -1,0 +1,160 @@
+/*
+ * Landing del newsletter: tema para Tailwind CSS v4.
+ * Impórtalo después de Tailwind:
+ *   @import 'tailwindcss';
+ *   @import './newsletter-theme.css';
+ */
+
+/* 1. Colores por función. Cambian solos con el tema del sistema. */
+:root {
+	color-scheme: light dark;
+	--fondo: #fefcf6;
+	--texto: #5c0760;
+	--enlace: #7e0b84;
+	--campo: #ffffff;
+	--borde: #8f8290;
+	--ejemplo: #665f6c;
+	--error: #b42318;
+	--pie: #7e0b84;
+	--logo: #7e0b84;
+	--punto: #7e0b84;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--fondo: #1a001e;
+		--texto: #f3e6f4;
+		--enlace: #e3a9e8;
+		--campo: #2b0a31;
+		--borde: #94759a;
+		--ejemplo: #b9a3bd;
+		--error: #ff9c8f;
+		--pie: #5c0760;
+		--logo: #f3e6f4;
+		--punto: #e3a9e8;
+	}
+}
+
+/* 2. Colores que dependen del tema. "inline" hace que la utilidad lea la variable de arriba. */
+@theme inline {
+	--color-fondo: var(--fondo);
+	--color-texto: var(--texto);
+	--color-enlace: var(--enlace);
+	--color-campo: var(--campo);
+	--color-borde: var(--borde);
+	--color-ejemplo: var(--ejemplo);
+	--color-error: var(--error);
+	--color-pie: var(--pie);
+	--color-logo: var(--logo);
+	--color-punto: var(--punto);
+}
+
+/* 3. Valores iguales en los dos temas */
+@theme {
+	--color-accion: #c2410c;
+	--color-accion-hover: #9a3412;
+	--color-ovalo: #ea580c; /* decorativo: nunca con texto encima */
+	--color-pie-texto: #f3e6f4;
+
+	--font-sans: 'DM Sans', system-ui, sans-serif;
+
+	/* Título: 40 px en 390, 60 px en 1440.
+	   Sin letter-spacing: DM Sans ya junta las letras en tamaños grandes (eje opsz). */
+	--text-titulo: clamp(2.5rem, 2.0357rem + 1.9048vw, 3.75rem);
+	--text-titulo--line-height: 1.05;
+
+	/* Frase bajo el título: 16 px hasta 834, 18 px en 1440 */
+	--text-lead: clamp(1rem, 0.828rem + 0.33vw, 1.125rem);
+	--text-lead--line-height: 1.6;
+
+	/* Tamaños fijos: miden lo mismo en las tres pantallas */
+	--text-gracias: 1.875rem; /* 30 px */
+	--text-gracias--line-height: 1.2;
+	--text-gracias--font-weight: 700;
+
+	--text-nombre: 1.125rem; /* 18 px */
+	--text-nombre--line-height: 1.4;
+	--text-nombre--font-weight: 700;
+
+	--text-entrada: 1rem; /* 16 px: con menos, iOS hace zoom */
+	--text-entrada--line-height: 1.4;
+
+	--text-boton: 1rem; /* 16 px */
+	--text-boton--line-height: 1.2;
+	--text-boton--font-weight: 700;
+
+	--text-etiqueta: 0.875rem; /* 14 px */
+	--text-etiqueta--line-height: 1.4;
+	--text-etiqueta--font-weight: 600;
+
+	--text-legal: 0.8125rem; /* 13 px: el mínimo */
+	--text-legal--line-height: 1.5;
+
+	--radius-control: 0.25rem; /* 4 px */
+	--radius-casilla: 0.1875rem; /* 3 px */
+
+	--breakpoint-tablet: 48rem; /* 768 px */
+	--breakpoint-escritorio: 75rem; /* 1200 px */
+}
+
+/* 4. Componentes */
+@utility campo {
+	width: 100%;
+	height: 3rem;
+	padding-inline: 0.875rem;
+	font-size: var(--text-entrada);
+	line-height: var(--text-entrada--line-height);
+	color: var(--color-texto);
+	background-color: var(--color-campo);
+	border: 1px solid var(--color-borde);
+	border-radius: var(--radius-control);
+
+	&::placeholder {
+		color: var(--color-ejemplo);
+		opacity: 1;
+	}
+	&:focus-visible {
+		border-color: var(--color-enlace);
+		outline: 1px solid var(--color-enlace);
+		box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-enlace) 18%, transparent);
+	}
+	&[aria-invalid='true'] {
+		border-color: var(--color-error);
+		outline: 1px solid var(--color-error);
+	}
+}
+
+@utility boton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 3.375rem;
+	padding-inline: 1.625rem;
+	font-size: var(--text-boton);
+	line-height: var(--text-boton--line-height);
+	font-weight: var(--text-boton--font-weight);
+	color: #ffffff;
+	background-color: var(--color-accion);
+	border-radius: var(--radius-control);
+	cursor: pointer;
+
+	&:hover {
+		background-color: var(--color-accion-hover);
+	}
+	&:focus-visible {
+		outline: 2px solid var(--color-enlace);
+		outline-offset: 3px;
+	}
+	&:disabled {
+		opacity: 0.75;
+		cursor: progress;
+	}
+}
+
+@utility enlace {
+	font-weight: 600;
+	color: var(--color-enlace);
+	text-decoration-line: underline;
+	text-underline-offset: 0.15em;
+}
