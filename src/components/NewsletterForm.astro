@@ -24,7 +24,7 @@ const countries = [
 ]
 
 const inputClass =
-	'w-full rounded-lg border border-slate-300 px-4 py-3 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20'
+	'w-full rounded-lg border border-slate-300 px-4 py-3 text-base outline-none focus:border-borde focus:ring-2 focus:ring-borde/20'
 ---
 
 <form
@@ -34,7 +34,7 @@ const inputClass =
 	class="grid gap-4">
 	<div class="grid md:grid-cols-2 gap-4">
 		<label class="grid gap-1.5">
-			<span class="text-sm font-medium">Nombre</span>
+			<span class="text-sm text-texto font-medium">Nombre</span>
 			<input
 				type="text"
 				name="firstname"
@@ -45,7 +45,7 @@ const inputClass =
 			/>
 		</label>
 		<label class="grid gap-1.5">
-			<span class="text-sm font-medium">Apellido</span>
+			<span class="text-sm text-texto font-medium">Apellido</span>
 			<input
 				type="text"
 				name="lastname"
@@ -57,7 +57,7 @@ const inputClass =
 		</label>
 	</div>
 	<label class="grid gap-1.5">
-		<span class="text-sm font-medium">Correo Corporativo</span>
+		<span class="text-sm text-texto font-medium">Correo Corporativo</span>
 		<input
 			name="email"
 			type="email"
@@ -69,7 +69,7 @@ const inputClass =
 	</label>
 	<div class="grid md:grid-cols-2 gap-4">
 		<label class="grid gap-1.5">
-			<span class="text-sm font-medium">País</span>
+			<span class="text-sm text-texto font-medium">País</span>
 			<select
 				name="country"
 				required
@@ -84,7 +84,7 @@ const inputClass =
 			</select>
 		</label>
 		<label class="grid gap-1.5">
-			<span class="text-sm font-medium">Teléfono</span>
+			<span class="text-sm text-texto font-medium">Teléfono</span>
 			<input
 				type="tel"
 				name="phone"
@@ -104,22 +104,22 @@ const inputClass =
 		</label>
 	</div>
 
-	<label class="flex items-start gap-3 text-sm text-slate-600">
+	<label class="flex items-start gap-3 text-sm">
 		<input
 			name="consent_communications"
 			type="checkbox"
 			value="true"
 			required
-			class="mt-1 size-4 accent-brand"
+			class="mt-1 size-4 accent-borde bg-fondo"
 		/>
-		<span>
+		<span class="text-texto text-pretty">
 			Acepto recibir el newsletter y comunicaciones de Silena Severini y
-			LeMarket por correo, WhatsApp y otros canales, y confirmo haber leído la
-			<a href="#" rel="noopener" target="_blank">
+			LeMarket por correo, WhatsApp y otros canales, y confirmo haber leído la{' '}
+			<a href="#" rel="noopener" target="_blank" class="underline text-enlace">
 				Política de Privacidad
 			</a>{' '}
 			y{' '}
-			<a href="#" rel="noopener" target="_blank">
+			<a href="#" rel="noopener" target="_blank" class="underline text-enlace">
 				los Términos y Condiciones
 			</a>
 			.
@@ -128,7 +128,7 @@ const inputClass =
 
 	<button
 		type="submit"
-		class="rounded-lg bg-brand px-6 py-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-60">
+		class="rounded-lg bg-brand px-6 py-3 font-semibold text-crema bg-accion transition hover:opacity-90 disabled:opacity-60">
 		Suscribirme
 	</button>
 
