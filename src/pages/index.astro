@@ -1,5 +1,5 @@
 ---
-import NewsletterForm from '@components/NewsletterForm.astro'
+import HeroHome from '@components/home/HeroHome.astro'
 import BaseLayout from '@layouts/BaseLayout.astro'
 
 const title = 'Newsletter de LeMarket | Growth B2B para IT y SaaS'
@@ -32,7 +32,6 @@ const schema = {
 
 <BaseLayout title={title} description={description} schema={schema}>
 	<main class="grid min-h-dvh place-items-center">
-		<h1 class="text-4xl font-bold text-brand">Funciona 🎉</h1>
-		<NewsletterForm />
+		<HeroHome />
 	</main>
 </BaseLayout>
