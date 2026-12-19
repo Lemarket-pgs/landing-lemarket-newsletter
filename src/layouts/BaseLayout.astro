@@ -2,6 +2,7 @@
 import SEO from '@components/SEO.astro'
 import '../styles/global.css'
 
+import Header from '@components/Header.astro'
 import type { ComponentProps } from 'astro/types'
 type Props = ComponentProps<typeof SEO>
 ---
@@ -29,6 +30,7 @@ type Props = ComponentProps<typeof SEO>
 		/>
 	</head>
 	<body>
+		<Header />
 		<slot />
 	</body>
 </html>
