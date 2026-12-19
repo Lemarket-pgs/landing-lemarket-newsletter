@@ -1,0 +1,71 @@
+---
+import Silena from '@assets/foto-Silena.png'
+import Container from '@components/Container.astro'
+
+import Image from 'astro/components/Image.astro'
+
+// Trazado de src/assets/forma-ovalo.svg (viewBox 640 × 604.8)
+const gota =
+	'M378.272 15.205a247.4 247.4 0 0 0-137.007-9.752C103.12 34.967 0 151.015 0 299.083 0 471.155 116.698 604.8 288.345 604.8c131.17 0 252.555-84.27 318.438-175.973C642.9 378.57 649.972 312.907 626 255.83 581.02 148.765 485.669 54.685 378.272 15.205'
+---
+
+<section>
+	<Container class="grid md:grid-cols-2 gap-5">
+		<header>
+			<p>Newsletter:</p>
+			<header>
+				<h1 class="text-h1 text-balance mb-5">El Club del Marketing B2B</h1>
+				<p class="mb-6">
+					Cada semana recibe un artículo sobre pipeline, Go-to-Market, Linkedin
+					y generación de demanda para equipos B2B.
+				</p>
+			</header>
+			<div>
+				<h2 class="mb-2 mt-10 text-h3">¡Gracias!</h2>
+				<p class="text-pretty max-w-105 mb-6">
+					Tu suscripción fue registrada. El próximo artículo te llega al correo.
+				</p>
+				<a
+					href="https://lemarket.co/club-del-marketing-b2b/"
+					rel="noreferrer"
+					class="px-8 py-4 rounded-xl bg-accion/50 hover:bg-accion transition-colors duration-300 text-crema">
+					Leer artículos anteriores
+				</a>
+			</div>
+		</header>
+		<div class="relative aspect-[640/604.8] w-full self-center">
+			<Image
+				alt="hola"
+				title="Silena Severini"
+				format="webp"
+				widths={[400, 600, 800, 1200]}
+				sizes="(min-width: 48rem) 50vw, 100vw"
+				src={Silena}
+				class="size-full object-cover object-[50%_5%] [clip-path:url(#gota)]"
+			/>
+			<svg
+				class="pointer-events-none absolute inset-0 size-full overflow-visible"
+				viewBox="0 0 640 604.8"
+				fill="none"
+				aria-hidden="true">
+				<defs>
+					{/* Escala la gota a 0–1 para que se adapte al tamaño de la foto */}
+					<clipPath id="gota" clipPathUnits="objectBoundingBox">
+						<path d={gota} transform={`scale(${1 / 640} ${1 / 604.8})`} />
+					</clipPath>
+					<clipPath id="gota-borde">
+						<path d={gota} />
+					</clipPath>
+				</defs>
+				{/* El recorte oculta la mitad exterior del trazo: se ven 18 de 36 */}
+				<path
+					d={gota}
+					class="stroke-forma"
+					stroke-width="36"
+					clip-path="url(#gota-borde)"
+				/>
+				<circle cx="615" cy="69" r="25" class="fill-enlace" />
+			</svg>
+		</div>
+	</Container>
+</section>
