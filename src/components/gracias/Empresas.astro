@@ -1,0 +1,76 @@
+---
+import Cerrejon from '@assets/logos/Cerrejón.svg'
+import Clouxter from '@assets/logos/clouxter.svg'
+import GriffithFoods from '@assets/logos/Griffith-Foods.svg'
+import Kondor from '@assets/logos/Kondor.svg'
+import Mutant from '@assets/logos/Mutant.svg'
+import Qbit from '@assets/logos/QBIT.svg'
+import Skandia from '@assets/logos/Skandia.svg'
+import SoyVini from '@assets/logos/Soy-Vini.svg'
+import Telecable from '@assets/logos/Telecable.svg'
+import Xkale from '@assets/logos/Xkale.svg'
+import Container from '@components/Container.astro'
+
+const EMPRESAS = [
+	{
+		name: 'Cerrejón',
+		logo: Cerrejon
+	},
+	{
+		name: 'Clouxter',
+		logo: Clouxter
+	},
+	{
+		name: 'Griffith Foods',
+		logo: GriffithFoods
+	},
+	{
+		name: 'Kondor',
+		logo: Kondor
+	},
+	{
+		name: 'Mutant',
+		logo: Mutant
+	},
+	{
+		name: 'QBIT',
+		logo: Qbit
+	},
+	{
+		name: 'Skandia',
+		logo: Skandia
+	},
+	{
+		name: 'Soy Vini',
+		logo: SoyVini
+	},
+	{
+		name: 'Telecable',
+		logo: Telecable
+	},
+	{
+		name: 'Xkale',
+		logo: Xkale
+	}
+]
+
+// Dos filas de 5 logos
+const FILAS = [EMPRESAS.slice(0, 7), EMPRESAS.slice(7)]
+---
+
+<section>
+	<Container class="py-4 md:py-5 lg:py-7">
+		<h2>Empresas que confían en LeMarket</h2>
+		{FILAS.map((fila) => (
+			<div class="flex flex-wrap gap-10 mt-2 items-center justify-center">
+				{fila.map(({ name, logo: Logo }) => (
+					<Logo
+						class="w-28.75 h-auto aspect-video"
+						role="img"
+						aria-label={name}
+					/>
+				))}
+			</div>
+		))}
+	</Container>
+</section>
