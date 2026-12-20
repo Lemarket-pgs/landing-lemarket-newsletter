@@ -1,0 +1,66 @@
+---
+import Comillas from '@assets/Comillas.svg'
+import Skandia from '@assets/logos/Skandia.svg'
+import Vini from '@assets/logos/Soy-Vini.svg'
+import Telecable from '@assets/logos/Telecable.svg'
+import Xkale from '@assets/logos/Xkale.svg'
+import Container from '@components/Container.astro'
+const TESTIMONIO = [
+	{
+		logo: Skandia,
+		text: '«Antes de trabajar con LeMarket, LinkedIn era una red que usábamos para publicar noticias de la empresa. Después del proceso, nuestros consultores estaban prospectando activamente y generando conversaciones con clientes que nunca habrían llegado por referido».',
+		name: 'Equipo Comercial',
+		title: 'Fuerza de ventas y consultoría · Skandia · Colombia'
+	},
+	{
+		logo: Telecable,
+		text: '«El entrenamiento de LeMarket nos cambió la forma de entender LinkedIn. No es una red social — es nuestro canal de ventas más eficiente. El equipo aprendió a prospectar, a crear contenido que genera conversaciones y a convertir conexiones en oportunidades reales de negocio».',
+		name: 'Gerencia Comercial',
+		title: 'Ventas B2B corporativas · Telecable Empresarial · Costa Rica'
+	},
+	{
+		logo: Vini,
+		text: '«Estamos creando una startup que quiere cambiar la forma en que los colombianos consumimos vino. En esta etapa inicial, la asesoría de LeMarket fue clave para entender quién es nuestro público y cómo comunicarnos con él […]».',
+		name: 'Arley Álvarez',
+		title: 'Fundador de Vini'
+	},
+	{
+		logo: Xkale,
+		text: '«¿Qué logramos? Una marca más visible y sólida, que ha sido un gran apoyo en nuestro proceso de internacionalización. También un equipo comercial más robusto y una nueva fuente de leads calificados que se convierten rápido en oportunidades […]».',
+		name: 'Francisco Soria',
+		title: 'Gerente comercial de Xkale'
+	}
+]
+---
+
+<section>
+	<Container class="lg:py-20">
+		<header>
+			<h2 class="text-h2 mb-8">Lo que dicen nuestros clientes</h2>
+		</header>
+		<ul class="grid md:grid-cols-2 gap-8">
+			{TESTIMONIO.map(({ text, name, title, logo: Logo }) => (
+				<li>
+					<article class="p-7 rounded-2xl border border-borde bg-campo w-full h-full">
+						<header class="flex justify-between items-center mb-8.25">
+							<Logo
+								class="w-28.75 h-auto aspect-video"
+								role="img"
+								aria-label={name}
+							/>
+
+							<Comillas />
+						</header>
+						<p class="text-pretty">{text}</p>
+						<footer class="mt-8 pt-4 border-t border-t-borde">
+							<div>
+								<h3 class="text-[0.875rem]">{name}</h3>
+								<p class="text-[0.8125rem]">{title}</p>
+							</div>
+						</footer>
+					</article>
+				</li>
+			))}
+		</ul>
+	</Container>
+</section>
